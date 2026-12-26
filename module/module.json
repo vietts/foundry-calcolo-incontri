@@ -1,0 +1,12 @@
+{
+  "id": "calcolo-incontri",
+  "title": "Calcolo incontri",
+  "description": "Per il GM di D&D 5e (regole 2024): difficoltà degli incontri senza mettere token in scena. Prende il gruppo dal mondo, i mostri dal compendio (cerca o trascina) e simula la giornata: quanti incontri regge il party prima di cadere, con riposi brevi, dadi vita e cure.",
+  "version": "0.7.0",
+  "authors": [{ "name": "Francesco Nguyen" }],
+  "license": "MIT",
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "relationships": { "systems": [{ "id": "dnd5e", "type": "system" }] },
+  "esmodules": ["scripts/calcolo-incontri.mjs"],
+  "styles": ["styles/calcolo-incontri.css"]
+}

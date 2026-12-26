@@ -1,0 +1,115 @@
+.calcolo-incontri .window-content { display: flex; flex-direction: column; gap: 8px; padding: 8px; overflow: hidden; font-size: 13px; }
+.calcolo-incontri button { line-height: 1.2; }
+.calcolo-incontri img { width: 28px; height: 28px; object-fit: contain; border: none; border-radius: 4px; flex: 0 0 auto; }
+.calcolo-incontri .ci-alto summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.calcolo-incontri table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+.calcolo-incontri th, .calcolo-incontri td { padding: 2px 4px; text-align: center; }
+.calcolo-incontri td.nome { text-align: left; display: flex; align-items: center; gap: 6px; }
+.calcolo-incontri tr.fuori { opacity: .4; }
+.calcolo-incontri td input[type=number] { width: 4.5em; text-align: center; }
+.calcolo-incontri input.ritoccato { outline: 2px solid #c9a227; }
+.calcolo-incontri .opz { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.calcolo-incontri .opz label { display: flex; align-items: center; gap: 6px; }
+.calcolo-incontri .ci-corpo { flex: 1; display: grid; grid-template-columns: 1fr 330px; gap: 10px; min-height: 0; }
+.calcolo-incontri .colonna-incontri, .calcolo-incontri .cerca { overflow-y: auto; min-height: 0; }
+.calcolo-incontri .cerca { display: flex; flex-direction: column; gap: 6px; }
+.calcolo-incontri .filtri { display: flex; gap: 6px; }
+.calcolo-incontri .filtri select { flex: 0 0 70px; }
+.calcolo-incontri .aggiungi-a { font-size: 12px; opacity: .8; }
+.calcolo-incontri ul { list-style: none; margin: 0; padding: 0; }
+.calcolo-incontri .risultati li, .calcolo-incontri .mostri li { display: flex; align-items: center; gap: 6px; padding: 3px 4px; border-radius: 4px; }
+.calcolo-incontri .risultati li[data-aggiungi] { cursor: pointer; }
+.calcolo-incontri .risultati li[data-aggiungi]:hover { background: rgba(201, 162, 39, .2); }
+.calcolo-incontri .nome { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calcolo-incontri .fonte { font-size: 11px; opacity: .6; max-width: 90px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.calcolo-incontri .gs { font-weight: 600; min-width: 48px; }
+.calcolo-incontri li.vuoto { opacity: .6; font-style: italic; justify-content: center; padding: 10px; }
+.calcolo-incontri .incontro { border: 1px solid rgba(128,128,128,.4); border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
+.calcolo-incontri .incontro.attivo { border-color: #c9a227; box-shadow: 0 0 0 1px #c9a227; }
+.calcolo-incontri .incontro header, .calcolo-incontri .incontro footer { display: flex; align-items: center; gap: 6px; }
+.calcolo-incontri .incontro header button, .calcolo-incontri .qta button, .calcolo-incontri .via { flex: 0 0 auto; width: 24px; height: 24px; padding: 0; }
+.calcolo-incontri .nome-inc { flex: 0 1 220px; font-weight: 600; }
+.calcolo-incontri .spazio { flex: 1; }
+.calcolo-incontri .qta { display: flex; align-items: center; gap: 4px; }
+.calcolo-incontri .qta b { min-width: 1.5em; text-align: center; }
+.calcolo-incontri .diff { padding: 1px 6px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #fff; background: #777; }
+.calcolo-incontri .diff.bassa { background: #3c7d3c; } .calcolo-incontri .diff.moderata { background: #b08a1e; }
+.calcolo-incontri .diff.alta { background: #c0562b; } .calcolo-incontri .diff.oltre { background: #8b1e1e; }
+.calcolo-incontri .esito-riga { margin: 4px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.calcolo-incontri .esito { padding: 1px 8px; border-radius: 4px; font-weight: 700; color: #fff; }
+.calcolo-incontri .verde, .calcolo-incontri .seg.verde .pieno { background: #3c7d3c; }
+.calcolo-incontri .giallo, .calcolo-incontri .seg.giallo .pieno { background: #b08a1e; }
+.calcolo-incontri .rosso, .calcolo-incontri .seg.rosso .pieno { background: #c0562b; }
+.calcolo-incontri .morte, .calcolo-incontri .seg.morte .pieno { background: #5a0f0f; }
+.calcolo-incontri .esito.grigio { background: #888; }
+.calcolo-incontri .dett { opacity: .85; }
+.calcolo-incontri .rip { font-size: 12px; }
+.calcolo-incontri .giornata { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; padding: 6px; background: rgba(0,0,0,.08); border-radius: 6px; }
+.calcolo-incontri .barra { display: flex; gap: 3px; height: 48px; align-items: flex-end; }
+.calcolo-incontri .seg { position: relative; width: 22px; height: 100%; background: rgba(128,128,128,.25); border-radius: 3px; display: flex; align-items: flex-end; }
+.calcolo-incontri .seg .pieno { width: 100%; border-radius: 3px; }
+.calcolo-incontri .seg span { position: absolute; top: 2px; width: 100%; text-align: center; font-size: 10px; }
+.calcolo-incontri .azioni { display: flex; gap: 8px; }
+.calcolo-incontri-apri { flex: 0 0 100%; }
+
+/* ---------------- Forgia oggetti ---------------- */
+.forgia-oggetti .fo-corpo { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; min-height: 0; }
+.forgia-oggetti .fo-oggetto, .forgia-oggetti .fo-prova { overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.forgia-oggetti .fo-prova { padding-left: 16px; border-left: 1px solid rgba(128,128,128,.35); }
+.forgia-oggetti .riga-campi { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.forgia-oggetti .riga-campi label { display: flex; align-items: center; gap: 4px; }
+.forgia-oggetti .riga-campi select { flex: 1 1 0; min-width: 0; }
+.forgia-oggetti .riga-campi input[type=search] { flex: 1; }
+.forgia-oggetti .testa { display: flex; gap: 10px; align-items: flex-start; }
+.forgia-oggetti .testa .campi { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.forgia-oggetti input.nome { font-size: 16px; font-weight: 600; height: 32px; }
+.forgia-oggetti img.fo-icona { width: 72px; height: 72px; cursor: pointer; border: 1px solid rgba(128,128,128,.5); }
+.forgia-oggetti img.fo-icona:hover { outline: 2px solid #c9a227; }
+.forgia-oggetti .icone { display: flex; flex-direction: column; gap: 6px; padding: 6px; background: rgba(0,0,0,.06); border-radius: 6px; }
+.forgia-oggetti .icone[hidden] { display: none; }
+.forgia-oggetti .icone button { flex: 0 0 auto; width: 30px; }
+.forgia-oggetti .griglia-icone { display: flex; flex-wrap: wrap; gap: 4px; max-height: 130px; overflow-y: auto; }
+.forgia-oggetti .griglia-icone img { width: 36px; height: 36px; cursor: pointer; }
+.forgia-oggetti .griglia-icone img:hover { outline: 2px solid #c9a227; }
+.forgia-oggetti h3 { margin: 8px 0 0; font-size: 14px; border-bottom: 1px solid rgba(128,128,128,.4); }
+.forgia-oggetti h3 small { font-weight: normal; opacity: .6; font-size: 11px; }
+.forgia-oggetti .proprieta li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 5px 6px; border-radius: 4px; background: rgba(0,0,0,.05); margin-bottom: 4px; }
+.forgia-oggetti .proprieta li.vuoto { background: none; }
+.forgia-oggetti .proprieta li small:not(.ns) { order: 10; flex-basis: 100%; opacity: .7; font-size: 11px; }
+.forgia-oggetti .proprieta input[type=number] { width: 4.5em; }
+.forgia-oggetti .proprieta input[type=text] { width: 9em; }
+.forgia-oggetti .ns { opacity: .6; font-style: italic; }
+.forgia-oggetti .via { margin-left: auto; width: 24px; height: 24px; padding: 0; flex: 0 0 auto; }
+.forgia-oggetti .spazio { flex: 1; }
+.forgia-oggetti .azioni { display: flex; gap: 6px; margin-top: 6px; }
+.forgia-oggetti .azioni .principale { flex: 2; font-weight: 600; }
+.forgia-oggetti .azioni button { flex: 1; }
+.forgia-oggetti .verdetto { padding: 10px 12px; border-radius: 6px; border-left: 6px solid #888; background: rgba(128,128,128,.12); display: flex; flex-direction: column; gap: 4px; }
+.forgia-oggetti .verdetto .titolo { font-size: 18px; font-weight: 700; }
+.forgia-oggetti .verdetto.verde { border-color: #3c7d3c; background: rgba(60,125,60,.13); }
+.forgia-oggetti .verdetto.blu { border-color: #1e6b8b; background: rgba(30,107,139,.12); }
+.forgia-oggetti .verdetto.giallo { border-color: #b08a1e; background: rgba(176,138,30,.15); }
+.forgia-oggetti .verdetto.rosso { border-color: #a23a1e; background: rgba(192,86,43,.15); }
+.forgia-oggetti .verdetto .avviso { font-size: 12px; }
+.forgia-oggetti .verdetto.fuori .titolo { font-size: 15px; }
+.forgia-oggetti .verdetto.fuori ul { margin: 0; padding-left: 18px; list-style: disc; }
+.forgia-oggetti .verdetto .avviso.ns { opacity: .75; }
+.forgia-oggetti .scheda { padding: 8px 10px; border: 1px solid rgba(128,128,128,.35); border-radius: 6px; }
+.forgia-oggetti .scheda h4 { margin: 0 0 4px; font-size: 13px; opacity: .8; border: none; }
+.forgia-oggetti .scheda p { margin: 2px 0; }
+.forgia-oggetti .scheda small, .forgia-oggetti .dettagli small { display: block; opacity: .7; font-size: 11px; margin-top: 3px; }
+.forgia-oggetti .grande { font-size: 18px; font-weight: 700; }
+.forgia-oggetti .grande small { font-size: 12px; font-weight: normal; opacity: .7; display: inline; }
+.forgia-oggetti .fascia { position: relative; height: 14px; margin: 8px 0 4px; background: rgba(128,128,128,.2); border-radius: 7px; }
+.forgia-oggetti .fascia .banda { position: absolute; top: 0; bottom: 0; background: rgba(60,125,60,.55); border-radius: 7px; min-width: 3px; }
+.forgia-oggetti .fascia .banda.succ { background: rgba(162,58,30,.3); }
+.forgia-oggetti .fascia .punto { position: absolute; top: -3px; width: 10px; height: 20px; margin-left: -5px; background: #1e6b8b; border-radius: 3px; }
+.forgia-oggetti .legenda { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; opacity: .8; }
+.forgia-oggetti .legenda .q { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; background: rgba(60,125,60,.55); }
+.forgia-oggetti .legenda .q.succ { background: rgba(162,58,30,.3); }
+.forgia-oggetti .legenda .q.punto { background: #1e6b8b; }
+.forgia-oggetti .dettagli summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.forgia-oggetti table.misure td:first-child { text-align: left; }
+.forgia-oggetti table.misure td.cambia { font-weight: 700; }
+.forgia-oggetti input.ritoccato { outline: 2px solid #c9a227; }
+.forgia-oggetti .vuoto { opacity: .6; font-style: italic; }

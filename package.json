@@ -1,0 +1,6 @@
+{
+  "name": "foundry-calcolo-incontri",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
