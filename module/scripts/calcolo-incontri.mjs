@@ -79,6 +79,9 @@ const espandi = mostri => mostri.flatMap(m => {
 
 const { ApplicationV2 } = foundry.applications.api;
 
+/** Il piano com'è salvato nel mondo, completo. Una copia: modificarla non cambia niente finché non si salva. */
+const pianoSalvato = () => foundry.utils.mergeObject(PIANO_VUOTO(), foundry.utils.deepClone(game.settings.get(ID, "piano") ?? {}), { inplace: false });
+
 class CalcoloIncontri extends ApplicationV2 {
   static DEFAULT_OPTIONS = {
     id: ID,
@@ -87,7 +90,7 @@ class CalcoloIncontri extends ApplicationV2 {
     position: { width: 1120, height: 780 }
   };
 
-  piano = foundry.utils.mergeObject(PIANO_VUOTO(), game.settings.get(ID, "piano") ?? {}, { inplace: false });
+  piano = pianoSalvato();
   cerca = "";
   filtroGs = "";
   ripetizioni = {};
@@ -103,7 +106,21 @@ class CalcoloIncontri extends ApplicationV2 {
 
   salva() {
     clearTimeout(this._t);
-    this._t = setTimeout(() => game.settings.set(ID, "piano", this.piano), 400);
+    this._t = setTimeout(() => { this._t = null; game.settings.set(ID, "piano", this.piano); }, 400);
+  }
+
+  /**
+   * Il piano salvato è cambiato: la finestra lo prende, a meno che sia il suo stesso salvataggio che torna indietro.
+   * Il piano si modifica anche da fuori (un altro GM, il companion sul telefono): una finestra con una copia vecchia
+   * ci salverebbe sopra. Una modifica fatta qui e non ancora salvata (i 400 ms sopra) vince: sta per essere scritta.
+   */
+  allinea() {
+    if (this._t) return;
+    const salvato = pianoSalvato();
+    if (JSON.stringify(salvato) === JSON.stringify(this.piano)) return;
+    this.piano = salvato;
+    this.ripetizioni = {};
+    if (this.rendered) this.render();
   }
 
   gruppo() {
@@ -402,7 +419,7 @@ function apri() {
 function registra() {
   registraForgia();
   if (game.settings.settings.has(`${ID}.fonte`)) return;
-  game.settings.register(ID, "piano", { scope: "world", config: false, type: Object, default: PIANO_VUOTO() });
+  game.settings.register(ID, "piano", { scope: "world", config: false, type: Object, default: PIANO_VUOTO(), onChange: () => finestra?.allinea() });
   game.settings.register(ID, "fonte", {
     name: "Compendio dei mostri", hint: "L'unica fonte dei mostri per la ricerca e per gli incontri (id del compendio). Quelli trascinati da altri compendi vengono ricondotti a questo per nome.",
     scope: "world", config: true, type: String, default: "faglia-it.mostri", onChange: () => { INDICE = null; }

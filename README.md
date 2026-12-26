@@ -3,7 +3,7 @@
 Finestra per il GM: difficoltà degli incontri senza mettere token in scena, e simulazione della giornata d'avventura.
 
 - **Gruppo**: preso dal party principale di dnd5e, altrimenti dal primo attore Gruppo, altrimenti dai PG dei giocatori. Si può escludere un PG e ritoccare danni/round, bonus d'attacco e cure (i valori ritoccati hanno il bordo oro; svuotare il campo = torna alla stima).
-- **Mostri**: cerca per nome/GS in tutti i compendi Actor e negli attori del mondo, oppure trascina un attore nella scheda dell'incontro.
+- **Mostri**: cerca per nome/GS nel compendio scelto in «Compendio dei mostri» (impostazioni del modulo) e negli attori del mondo, oppure trascina un attore nella scheda dell'incontro.
 - **Difficoltà**: soglie XP 2024 (Bassa/Moderata/Alta) sommate sui PG inclusi.
 - **Giornata**: incontri in fila, riposo breve facoltativo dopo ognuno (dadi vita), cure magiche fra gli scontri. Dice a quale incontro il gruppo cade, e per ogni incontro quante volte di fila lo reggono.
 
@@ -43,4 +43,17 @@ Non propone correzioni. **Crea oggetto** fa un Item dnd5e nella cartella «Forgi
 Barra Attori → «Calcolo incontri», oppure `game.modules.get("calcolo-incontri").api.apri()`.
 Prova senza riavvio (console del GM): `await import("/modules/calcolo-incontri/scripts/calcolo-incontri.mjs"); calcoloIncontri.apri()`.
 
-Test del calcolo: `node --test test/calcolo.test.mjs`.
+Test del calcolo: `npm test`.
+
+## Installazione e aggiornamenti
+In Foundry: Moduli → Installa modulo → URL del manifest:
+
+`https://github.com/vietts/foundry-calcolo-incontri/releases/latest/download/module.json`
+
+Funziona solo se il repository è pubblico: da un repository privato Foundry non può scaricare né il manifest né lo zip, e i file di `module/` vanno copiati a mano in `Data/modules/calcolo-incontri/`.
+
+## Release
+Creare su GitHub una release con tag `vX.Y.Z`: il workflow fa girare i test, scrive versione e indirizzo dello zip in `module.json` e allega `module.json` e `module.zip` alla release.
+
+## Con il Phone Companion
+La scheda **Incontri** del [Phone Companion](https://github.com/vietts/foundry-companion-local-phone) legge e scrive lo stesso piano di questa finestra (l'impostazione del mondo `calcolo-incontri.piano`) e usa `api.calcolo` per i conti. La finestra segue il piano salvato: una modifica fatta dal telefono compare senza ricaricare la pagina.
